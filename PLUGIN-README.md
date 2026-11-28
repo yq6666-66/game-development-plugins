@@ -1,6 +1,8 @@
 # 游戏开发插件：安装与使用
 
-[English](PLUGIN-README.en.md)。首版 0.1.0（按现有验证范围发布）；共享七项 Skills，同时提供 Codex portable manifest 与 Claude Code manifest。不是 Unity 编辑器扩展。未经两端实际调用验证，不宣称全面兼容。
+[English](PLUGIN-README.en.md)。0.2.0（本次按有限验证范围发布）；共享七项 Skills，同时提供 Codex portable manifest 与 Claude Code manifest。不是 Unity 编辑器扩展。未经两端实际调用验证，不宣称全面兼容。
+
+> 本次 0.2.0 已验证的是包结构、仓库测试和可重复构建；未完成 Codex 与 Claude Code 的完整真实调用、远端升级等验收。下文 0.1.0 为历史证据。
 
 ## 安装前
 

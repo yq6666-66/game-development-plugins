@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 · limited validation (2026-11-29 UTC+08:00)
+
+- Package seven existing skills with expanded visual, engineering, UI, playloop and delivery references.
+- Research reports are separately available in the repository and are not new installable skills.
+- Package checks and repeatable build verified; full Codex and Claude Code runtime invocation and remote upgrades remain unverified. The maintainer explicitly approved this one release with the disclosed limits; the automated approval workflow is unchanged.
+
 ## Unreleased · daily research 2026-11-16
 
 - Add portable resource-lifetime, rebinding-recovery and runtime-resource-delivery diagnostic procedures, with Chinese and English guidance.

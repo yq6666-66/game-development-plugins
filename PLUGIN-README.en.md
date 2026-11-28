@@ -1,6 +1,8 @@
 # Game Development Plugins: installation and use
 
-[中文](PLUGIN-README.md). Initial release 0.1.0 (limited validation) packages seven shared Skills for Codex and Claude Code. It is not a game engine extension. Host runtime compatibility is not established by static package tests.
+[中文](PLUGIN-README.md). Release 0.2.0 (limited validation) packages seven shared Skills for Codex and Claude Code. It is not a game engine extension. Host runtime compatibility is not established by static package tests.
+
+> Version 0.2.0 has package, repository-test and reproducible-build evidence; complete Codex and Claude Code runtime invocation and remote update acceptance have not been completed. The 0.1.0 results below are historical.
 
 ## Before installation
 Use a host version with plugin support. Accounts, policies and model fees belong to the host. No MCP, hooks, background processes, telemetry or secrets are included. Inventory existing manually installed skills before installing; do not overwrite or delete them. Test in an isolated project first.

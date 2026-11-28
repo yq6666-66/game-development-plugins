@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "game-development-plugins",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Engine-neutral game development skills / 通用游戏开发技能",
   "author": {
     "name": "yq6666-66"
