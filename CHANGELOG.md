@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · README research index
+
+- Replace the day-by-day research sections in README.md and README.en.md with one index of the existing daily notes, weekly reports, and four game-art studies.
+- Keep the preceding introduction, installation, Skills, usage, checks, and license text unchanged.
+- No version bump, tag, or release.
+
+
 ## 0.2.0 · limited validation (2026-11-29 UTC+08:00)
 
 - Package seven existing skills with expanded visual, engineering, UI, playloop and delivery references.

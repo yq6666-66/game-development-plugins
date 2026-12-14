@@ -76,40 +76,42 @@ Reading this bundle does not authorize spending, uploads, game modifications, me
 
 [Fourth-pass scope and changes](docs/audits/2026-11-14-fourth/README.md) · [Validation](docs/validation/fourth-pass-2026-11-14.md)
 
-## Public-source distillation · 2026-11-14
+## Research index
 
-The [daily research](docs/research/daily/2026-11-14.md) adds bilingual references for recovery relationships and essential audio information to the playloop Skill. [Validation scope](docs/validation/market-2026-11-14.md) distinguishes package checks from game execution. This integration preserves the independent daily branch's sources and historical evidence limits.
+Daily research, weekly integration and game-art studies live under `docs/research/`. The list below groups the records that exist now, and each entry links to the original file.
 
-[Additional GitHub research](docs/research/daily/2026-11-14-github-continuation.md) adds scoped async-result, fixture-cleanup, state-divergence and detection-power checks without adding another Skill.
+### Daily research
 
-Two new standalone engineering/UI Skills include complete English workflows and local source records. [Construction and validation](docs/validation/engineering-ui-2026-11-14.md).
+- [2026-11-14 · Daily research](docs/research/daily/2026-11-14.md)
+- [2026-11-14 · Additional GitHub research](docs/research/daily/2026-11-14-github-continuation.md)
+- [2026-11-15 · Daily research](docs/research/daily/2026-11-15.md)
+- [2026-11-16 · Daily research](docs/research/daily/2026-11-16.md)
+- [2026-11-17 · Daily research](docs/research/daily/2026-11-17.md)
+- [2026-11-18 · Daily research](docs/research/daily/2026-11-18.md)
+- [2026-11-18 · Eight game-development Skills, one by one](docs/research/daily/2026-11-18-eight-skills-distillation.md)
+- [2026-11-18 · Source collection for the eight game-development Skills](docs/research/daily/2026-11-18-eight-skills-sources.md)
+- [2026-11-19 · Daily research](docs/research/daily/2026-11-19.md)
+- [2026-11-20 · Daily research distillation](docs/research/daily/2026-11-20.md)
+- [2026-11-21 · Daily research distillation](docs/research/daily/2026-11-21.md)
+- [2026-11-22 · Daily research distillation](docs/research/daily/2026-11-22.md)
+- [2026-11-23 · Daily research distillation](docs/research/daily/2026-11-23.md)
+- [2026-11-24 · Daily research distillation](docs/research/daily/2026-11-24.md)
+- [2026-11-25 · Daily research distillation](docs/research/daily/2026-11-25.md)
+- [2026-11-26 · Daily research distillation](docs/research/daily/2026-11-26.md)
+- [2026-11-27 · Daily research distillation](docs/research/daily/2026-11-27.md)
+- [2026-11-28 · Daily research distillation](docs/research/daily/2026-11-28.md)
+- [2026-11-29 · Daily research distillation](docs/research/daily/2026-11-29.md)
 
-## Daily research · 2026-11-15
+### Weekly integration
 
-[Three topics](docs/research/daily/2026-11-15.md): screenshot readiness/result completeness, UI event versus held-input isolation, and cloud-save conflict evidence. Portable bilingual references extend the two existing tracks; seven Skills remain. [Validation scope](docs/validation/daily-2026-11-15.md) excludes engine/game execution.
+- [2026-W46 · Weekly integration](docs/research/weekly/2026-W46.md)
+- [2026-W47 · Weekly integration](docs/research/weekly/2026-W47.md)
 
-## Daily research · 2026-11-16
+### Game-art research
 
-[Research](docs/research/daily/2026-11-16.md) · [Validation](docs/validation/daily-2026-11-16.md). Three portable bilingual references cover resource lifetime, rebinding recovery and packaged resource resolution. Source review is distinct from runtime validation.
-
-## Daily research · 2026-11-17
-
-[Record](docs/research/daily/2026-11-17.md): two studies on localization semantics/navigation and action-origin prompts, plus one unvalidated asset candidate. Bilingual UI references, no new Skill. [Validation](docs/validation/daily-2026-11-17.md) excludes host, engine and device execution.
-
-## Daily research · 2026-11-18
-
-[Two themes](docs/research/daily/2026-11-18.md): composited-frame readability and reduced-motion state contracts. Paired references extend the UI Skill; no new Skill. [Validation](docs/validation/daily-2026-11-18.md) does not include engine, host or hardware execution.
-
-## 2026-11-19
-
-[Daily research](docs/research/daily/2026-11-19.md): staged loading/late-result ownership and first-draw pipeline evidence. Seven skills remain; [validation scope](docs/validation/daily-2026-11-19.md).
-
-## Weekly integration · 2026-W46
-
-[First weekly review](docs/research/weekly/2026-W46.md) covers three research records and seven topics from November 14–15. Existing merged results are retained; a bilingual completion-evidence worksheet and missing English reference routes are added. November 16 research belongs to the next week. [Validation](docs/validation/weekly-2026-W46.md) does not establish game execution or a release.
-
-## Weekly integration · 2026-W47
-
-[Weekly report](docs/research/weekly/2026-W47.md): three additions cover packaged resources, loading readiness and composited HUD readability. Seven skills remain. [Validation](docs/validation/weekly-2026-W47.md) does not include engine runs.
+- [Real-time 3D, materials and asset delivery](docs/research/game-art-3d-2026-11-29.md) (2026-11-29)
+- [Environments, terrain and baking](docs/research/game-art-environments-2026-11-29.md) (2026-11-29)
+- [Character animation and VFX](docs/research/game-art-motion-vfx-2026-11-29.md) (2026-11-29)
+- [Synthesis of related art Skills](docs/research/game-art-skills-synthesis-2026-11-29.md) (2026-11-29)
 
 For future releases, see [guarded GitHub publication](docs/releases/README.en.md). Research branches do not publish; version-bound runtime evidence is required.

@@ -78,40 +78,42 @@ python3 -m unittest discover -s tests -v
 
 [第四轮来源与增量](docs/audits/2026-11-14-fourth/README.md) · [验证记录](docs/validation/fourth-pass-2026-11-14.md)
 
-## 公开资料蒸馏 · 2026-11-14
+## 研究索引
 
-[每日研究](docs/research/daily/2026-11-14.md)为玩法闭环 Skill 补充存档关系恢复和重要声音信息覆盖的中英文参考。[验证范围](docs/validation/market-2026-11-14.md)区分包检查与游戏运行；原始日分支独立开展研究，本次整合保留其来源和历史验证范围。
+每日研究、每周整合和美术专项都放在 `docs/research/` 下。下面按类别列出目前已有的记录，每条链到原文件。
 
-[GitHub 追加蒸馏](docs/research/daily/2026-11-14-github-continuation.md)：补充异步结果、夹具清理、首次状态分歧和测试检出力检查；当轮保持四项 Skills，不增加重复入口。
+### 日报
 
-新增工程与界面设计两项独立 Skill，均带完整英文流程与目录内来源；[建设与验证记录](docs/validation/engineering-ui-2026-11-14.md)。
+- [2026-11-14 · 每日研究](docs/research/daily/2026-11-14.md)
+- [2026-11-14 · GitHub 追加蒸馏](docs/research/daily/2026-11-14-github-continuation.md)
+- [2026-11-15 · 每日研究](docs/research/daily/2026-11-15.md)
+- [2026-11-16 · 每日研究](docs/research/daily/2026-11-16.md)
+- [2026-11-17 · 每日研究](docs/research/daily/2026-11-17.md)
+- [2026-11-18 · 每日研究](docs/research/daily/2026-11-18.md)
+- [2026-11-18 · 八项游戏开发 Skill 逐项蒸馏](docs/research/daily/2026-11-18-eight-skills-distillation.md)
+- [2026-11-18 · 八项游戏开发 Skill 来源收藏](docs/research/daily/2026-11-18-eight-skills-sources.md)
+- [2026-11-19 · 每日研究](docs/research/daily/2026-11-19.md)
+- [2026-11-20 · 每日研究蒸馏](docs/research/daily/2026-11-20.md)
+- [2026-11-21 · 每日研究蒸馏](docs/research/daily/2026-11-21.md)
+- [2026-11-22 · 每日研究蒸馏](docs/research/daily/2026-11-22.md)
+- [2026-11-23 · 每日研究蒸馏](docs/research/daily/2026-11-23.md)
+- [2026-11-24 · 每日研究蒸馏](docs/research/daily/2026-11-24.md)
+- [2026-11-25 · 每日研究蒸馏](docs/research/daily/2026-11-25.md)
+- [2026-11-26 · 每日研究蒸馏](docs/research/daily/2026-11-26.md)
+- [2026-11-27 · 每日研究蒸馏](docs/research/daily/2026-11-27.md)
+- [2026-11-28 · 每日研究蒸馏](docs/research/daily/2026-11-28.md)
+- [2026-11-29 · 每日研究蒸馏](docs/research/daily/2026-11-29.md)
 
-## 每日研究 · 2026-11-15
+### 周报
 
-[三项蒸馏](docs/research/daily/2026-11-15.md)：自动截图的就绪与结果完整性、UI事件与持续输入隔离、云存档并发证据。增补两条主线的目录内中英参考，仍为七项Skills；[检查范围](docs/validation/daily-2026-11-15.md)不包含引擎或游戏运行。
+- [2026-W46 · 每周整合](docs/research/weekly/2026-W46.md)
+- [2026-W47 · 每周整合](docs/research/weekly/2026-W47.md)
 
-## 每日研究 · 2026-11-16
+### 美术研究
 
-[Research](docs/research/daily/2026-11-16.md) · [Validation](docs/validation/daily-2026-11-16.md). 资源生命周期、重绑定恢复和交付资源解析：三项目录内双语参考，源码/文档检查与实际运行分别报告。
-
-## 每日研究 · 2026-11-17
-
-[本轮记录](docs/research/daily/2026-11-17.md)：本地化语义/导航与动作提示来源两项研究，另留一项未验收素材候选。新增UI技能双语专题，不新增Skill。[验证范围](docs/validation/daily-2026-11-17.md)不含宿主、引擎和设备运行。
-
-## 每日研究 · 2026-11-18
-
-[两项蒸馏](docs/research/daily/2026-11-18.md)：合成画面的可读性证据与减少动态效果的状态合同。现有 UI Skill 新增中英参考，无新 Skill；[验证范围](docs/validation/daily-2026-11-18.md)不包含引擎、宿主或设备运行。
-
-## 2026-11-19
-
-[两项每日蒸馏](docs/research/daily/2026-11-19.md)：加载阶段与迟到结果提交、首次绘制管线证据。七项 Skill 不变；[验证边界](docs/validation/daily-2026-11-19.md)。
-
-## 每周整合 · 2026-W46
-
-[首周复盘](docs/research/weekly/2026-W46.md)覆盖 11-14 至 11-15 的三份日报、七个主题，保留已合并成果并新增双语完成证据卡、补齐英文专项路由。11-16 研究留待下周；[本轮验证](docs/validation/weekly-2026-W46.md)不代表游戏运行或发布。
-
-## 每周整合 · 2026-W47
-
-[周报](docs/research/weekly/2026-W47.md)：整合交付资源、加载阶段与动态 HUD 可读性三项，仍为七项 Skill。[验证范围](docs/validation/weekly-2026-W47.md)不含引擎运行。
+- [实时 3D、材质与资产交付](docs/research/game-art-3d-2026-11-29.md)（2026-11-29）
+- [场景、地形与烘焙](docs/research/game-art-environments-2026-11-29.md)（2026-11-29）
+- [角色动画与 VFX](docs/research/game-art-motion-vfx-2026-11-29.md)（2026-11-29）
+- [同方向合并蒸馏](docs/research/game-art-skills-synthesis-2026-11-29.md)（2026-11-29）
 
 后续发行维护参见[受控 GitHub 自动发布](docs/releases/README.md)；研究分支不触发发行，需版本与运行验收证据绑定。
