@@ -1,11 +1,9 @@
 # Game Development Plugins: installation and use
 
-[中文](PLUGIN-README.md). Release 0.2.0 (limited validation) packages seven shared Skills for Codex and Claude Code. It is not a game engine extension. Host runtime compatibility is not established by static package tests.
-
-> Version 0.2.0 has package, repository-test and reproducible-build evidence; complete Codex and Claude Code runtime invocation and remote update acceptance have not been completed. The 0.1.0 results below are historical.
+[中文](PLUGIN-README.md) · 0.3.0 candidate · Eight standalone Skills for Codex and Claude Code. Use this directory or the matching ZIP. Version 0.2.0 has seven Skills.
 
 ## Before installation
-Use a host version with plugin support. Accounts, policies and model fees belong to the host. No MCP, hooks, background processes, telemetry or secrets are included. Inventory existing manually installed skills before installing; do not overwrite or delete them. Test in an isolated project first.
+Use a host version with plugin support. Accounts, policies and model fees belong to the host. No MCP, hooks, background services, remote telemetry or secrets are included. Inventory existing manually installed skills before installing; do not overwrite or delete them. Test in an isolated project first.
 
 Extract the candidate ZIP into its own directory, called `./game-development-plugins` below. Keep both manifests and the entire skills tree. Never copy just a manifest.
 
@@ -30,7 +28,7 @@ claude plugin install game-development-plugins@game-development-plugins
 claude plugin list
 ```
 
-Start a session and invoke `/game-development-plugins:game-prototype-planning`. Verify all seven components without duplicates. The manifest intentionally does not redeclare the automatically discovered `skills/` directory.
+Start a session and invoke `/game-development-plugins:game-prototype-planning`. Verify all eight components without duplicates. The manifest intentionally does not redeclare the automatically discovered `skills/` directory.
 
 ## Choose a skill
 
@@ -43,6 +41,9 @@ Start a session and invoke `/game-development-plugins:game-prototype-planning`. 
 | Input, saves and restart | [game-playloop-validation](skills/game-playloop-validation/SKILL.md) |
 | UI information and interaction | [game-ui-design](skills/game-ui-design/SKILL.md) |
 | Build and local delivery | [game-build-delivery](skills/game-build-delivery/SKILL.md) |
+| Regression and frame timings | [game-testing-performance](skills/game-testing-performance/SKILL.md) |
+
+Run the optional Python 3.9+ analyzer from the extracted root with `python skills/game-testing-performance/scripts/analyze.py skills/game-testing-performance/examples/a.json`. Follow the [platform guides](skills/game-testing-performance/references/workflow.en.md) to start a bounded capture. Keep local recordings separate from the plugin. Stop the sampler and remove only the component you added before reverting.
 
 New-project example: “Plan only an authorized new prototype: inputs, end state, restart and evidence. Do not implement.”
 
@@ -56,12 +57,3 @@ Preserve the previous archive, version and local changes/configuration. Extract 
 Uninstall only this plugin with `codex plugin remove game-development-plugins@game-development-plugins` or `claude plugin uninstall game-development-plugins@game-development-plugins`. Remove a catalog separately only when no longer needed. Never delete the host's entire cache/configuration or user projects. Roll back by installing the retained older package and revalidating.
 
 For duplicate names, inspect manual installations; for missing references, check the full package; for unknown commands, check the host version. Respect organization restrictions. Structure, discovery and actual invocation are separate checks.
-
-## License and release
-Original work is [MIT](LICENSE); third-party rights remain separate. Daily research and weekly integration do not imply a release. Publish only after the agreed acceptance gates pass. Source branches, candidate ZIPs, self-hosted catalogs and official directory listings are different states; official listing may require review, account access and terms.
-
-Claude Code auto-update is off by default for custom marketplaces. Publishing a new package does not automatically update users; verify host settings and the installed version.
-
-## 0.1.0 release scope
-
-The owner explicitly approved release with the current evidence and known skipped invocation tests. Linux installation, discovery, uninstall and synthetic local upgrades passed for both hosts; Windows evidence covers only isolated Codex installation/enabling. Real model tasks, remote update propagation, rollback and complete Windows acceptance remain unverified. A GitHub release is not an official store listing or a claim of comprehensive compatibility.

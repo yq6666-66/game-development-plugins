@@ -8,11 +8,21 @@ from pathlib import Path
 import re
 import zipfile
 
-SKILLS = {'game-engineering', 'game-ui-design', 'game-build-delivery', 'game-resource-selection', 'game-prototype-planning', 'game-visual-iteration', 'game-playloop-validation'}
+SKILLS = {'game-engineering', 'game-ui-design', 'game-build-delivery', 'game-resource-selection', 'game-prototype-planning', 'game-visual-iteration', 'game-playloop-validation', 'game-testing-performance'}
 FILES = ['plugin.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json', 'LICENSE', 'PLUGIN-README.md', 'PLUGIN-README.en.md', 'scripts/validate_package.py', 'skills/game-playloop-validation/scripts/check_reachability.py']
 
+FILES += ['skills/game-playloop-validation/references/reachability-example.json']
+FILES += ['skills/game-testing-performance/' + name for name in (
+    'scripts/analyze.py', 'examples/a.json', 'examples/b.json',
+    'collectors/web/capture.js', 'collectors/web/sample.html',
+    'collectors/unity/FrameCapture.cs', 'collectors/unity/BuildSample.cs',
+    'collectors/unity/PerfSample.cs', 'collectors/godot/capture.gd',
+    'collectors/godot/project.godot', 'collectors/godot/sample.tscn',
+    'collectors/unreal/capture.py', 'collectors/unreal/sample.csv',
+)]
+
 def payload(root):
-    return sorted([root/p for p in FILES] + [p for p in (root/'skills').rglob('*') if p.is_file() and p.suffix in {'.md', '.yaml', '.json'}])
+    return sorted([root/p for p in FILES] + [p for p in (root/'skills').rglob('*') if p.is_file() and p.suffix in {'.md', '.yaml'}])
 
 def validate(root):
     errors=[]
@@ -53,7 +63,8 @@ def build(root, output):
             info=zipfile.ZipInfo(path.relative_to(root).as_posix(),(1980,1,1,0,0,0))
             info.external_attr=0o100644 << 16
             info.compress_type=zipfile.ZIP_DEFLATED
-            archive.writestr(info,path.read_bytes())
+            # All allowlisted payloads are text. Match LF and CRLF checkouts.
+            archive.writestr(info, path.read_bytes().replace(b'\r\n', b'\n'))
     return hashlib.sha256(output.read_bytes()).hexdigest()
 
 if __name__=='__main__':

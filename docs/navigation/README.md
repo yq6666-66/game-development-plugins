@@ -20,7 +20,7 @@
 
 ## 八类导航
 
-八类均有独立中英文导航页，包含触发问题、输入输出、新建/接手路径、现有入口和最小检查。**导航补齐不等于八项 Skill 已实现**；当前正式 Skill 为七项。
+八类任务各有对应的独立技能，可按任务单独安装。
 
 | 分类 | 触发问题 | 现有覆盖 / 后续候选 |
 | --- | --- | --- |
@@ -29,11 +29,11 @@
 | [画面与美术](categories/03-visual-art.md) | 材质、光照、资产与可读性如何改善？ | [game-visual-iteration](../../skills/game-visual-iteration/SKILL.md) 可用 |
 | [玩法与系统](categories/04-gameplay-systems.md) | 输入、重开、存档、反馈是否正确？ | [game-playloop-validation](../../skills/game-playloop-validation/SKILL.md) 可用 |
 | [界面与体验](categories/05-ui-experience.md) | HUD 同步、菜单焦点、设备输入是否可用？ | 玩法验证含 UI 检查；[game-ui-design](../../skills/game-ui-design/SKILL.md) 已建设 |
-| [测试与性能](categories/06-testing-performance.md) | 证据是否覆盖问题，运行成本是什么？ | 两项 Skill 含证据/性能检查；不是性能认证或完整测试平台 |
+| [测试与性能](categories/06-testing-performance.md) | 证据是否覆盖问题，运行成本是什么？ | [game-testing-performance](../../skills/game-testing-performance/SKILL.md) 提供回归测试、限时采集与离线对比 |
 | [构建与协作](categories/07-build-collaboration.md) | 如何构建、交接、发布与回退？ | [项目约定](../examples/project-contract.md)与本包检查可复用；[game-build-delivery](../../skills/game-build-delivery/SKILL.md) 可用 |
 | [工具与资源推荐](categories/08-tools-resources.md) | 该用什么引擎、应用、工具或免费资源？ | [game-resource-selection](../../skills/game-resource-selection/SKILL.md) 与[推荐模板](../resources/README.md)可用；具体产品目录待核验 |
 
-类别不是目录迁移指令。七项现有 Skill 保留原路径并可独立复制；交叉主题通过导航关联。新增 Skill 需独立触发条件、输入输出和完整流程，不能按来源数量拆分。
+每项技能均可独立使用，复制时保留整个技能目录。
 
 ## 后续贡献
 

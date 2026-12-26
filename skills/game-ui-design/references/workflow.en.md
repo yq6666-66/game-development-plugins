@@ -2,6 +2,8 @@
 
 [中文入口](../SKILL.md). Input: player task, real game state, supported devices/inputs/languages, layout constraints and authorized scope. Output: a bounded screen/flow contract, implementation when authorized, and observed interaction evidence. No other Skill is required.
 
+Use [Announcements, focus and deadlines](interaction-continuity.en.md) for disruptive notifications, edge gestures or redesigned state diagrams. Design the interaction here and verify existing gameplay outcomes separately.
+
 For a new project, select a player decision and its minimum information; do not automatically add health bars, inventories or shops. In an existing game, inspect state and interaction code to distinguish missing information, display errors and rule defects. Preserve art direction. Design-only work does not authorize implementation.
 
 Map information source → player decision → available action → feedback. Prioritize by urgency and frequency, not size or glow alone. Text, symbols, color and sound must agree; unknown state is not an invitation to fabricate production data.

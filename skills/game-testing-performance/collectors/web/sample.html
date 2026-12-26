@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>WebGL 2 · Frame sample</title>
+<style>body{max-width:720px;margin:4em auto;font:18px system-ui}button,input{font:inherit}canvas{display:block;margin:1em 0;width:100%}</style>
+<h1>WebGL 2 · Frame sample</h1>
+<label>设备标签 / Device <input id="device" value="test-machine"></label>
+<canvas width="640" height="360"></canvas>
+<button id="off">基线 / Off</button>
+<button id="on">采集 / On</button>
+<button id="stop">停止 / Stop</button>
+<p id="result"></p>
+<a id="save" hidden>保存 / Save JSON</a>
+<script src="capture.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const gl = document.querySelector("canvas").getContext("webgl2");
+let controller;
+async function run(profile) {
+  if (!gl) { el("result").textContent = "WebGL 2 unavailable"; return; }
+  if (!el("device").value.trim()) return;
+  el("off").disabled = el("on").disabled = true;
+  controller = new AbortController();
+  const link = el("save");
+  if (link.href) URL.revokeObjectURL(link.href);
+  link.hidden = true;
+  el("result").textContent = "Running…";
+  try {
+    const variant = profile ? "on" : "off";
+    const record = await measureFrames({
+      gl, profile, signal: controller.signal,
+      details: {version:navigator.userAgent, device:el("device").value.trim(), build:"sample-1",
+                scene:"clear", route:"sine", quality:"640x360", variant},
+      draw(i) {
+        gl.clearColor(0.2, 0.5 + 0.45 * Math.sin(i / 25), 0.65, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+    });
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(record)], {type:"application/json"}));
+    link.download = "web-" + variant + ".json";
+    link.hidden = false;
+    el("result").textContent = record.complete ? "Complete" : record.reason;
+  } catch (error) { el("result").textContent = String(error); }
+  finally { el("off").disabled = el("on").disabled = false; }
+}
+el("on").onclick = () => run(true);
+el("off").onclick = () => run(false);
+el("stop").onclick = () => controller?.abort();
+</script>

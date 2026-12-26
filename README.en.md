@@ -1,119 +1,60 @@
-# Game Development Plugins · 游戏开发插件
+# Game Development Plugins
 
-[中文（默认）](README.md) · English
+[中文](README.md) · [Installation and removal](PLUGIN-README.en.md)
 
-A continually distilled **AI Agent Skills bundle** for game-development learners, independent developers and teams. Turn problems into scoped, actionable and verifiable tasks for both **new projects** and **existing-project takeovers**.
+Use Codex or Claude Code to plan a playable prototype, change a game project, reproduce bugs and measure the effects of a fix. Start with an idea or bring an existing project, screenshots or frame recordings.
 
-This is not a Unity/Unreal runtime plugin, game engine or guaranteed whole-game generator. Methods are not tied to an engine, framework, language or genre; Three.js is only one possible implementation choice. Verify APIs, dependencies and performance in the actual project version and target device.
+## Quick start
 
-## Dual-host plugin candidate
+1. Extract the plugin into a separate `game-development-plugins` directory or use the source tree with its full `skills/` directory.
+2. Follow the [host instructions](PLUGIN-README.en.md) from the parent directory. For a single Skill, copy its entire folder into the location supported by your host. Avoid duplicate installations.
+3. Start a new session in your project and describe the goal, allowed changes and success criteria. Try this prompt.
 
-The existing individual-Skill copy workflow remains available. Codex and Claude Code manifests now share the same `skills/` directory. **0.2.0 is a release with limited validation**, not a claim of complete dual-host acceptance or an official-directory listing.
+> Use game-prototype-planning to design a one-button jumping game. Each round lasts 30 seconds. Falling into water should allow an instant restart. Give me the rules, loss conditions and three playtests. Leave files unchanged.
 
-See the [installation guide](PLUGIN-README.en.md), [approved implementation scope](docs/plans/dual-host-plugin/README.md), and [validation record](docs/validation/dual-host-plugin-2026-11-15.md). No MCP server, hooks, background tasks or automatic game-project modification scripts are included.
+## Choose a Skill
 
+| Task | Skill | Expected output |
+|---|---|---|
+| Turn an idea into a playable experiment | [game-prototype-planning](skills/game-prototype-planning/SKILL.md) | Core loop, scope and playtest criteria |
+| Start or inherit a project | [game-engineering](skills/game-engineering/SKILL.md) | Ownership, state flow, changes and rollback |
+| Improve art and asset integration | [game-visual-iteration](skills/game-visual-iteration/SKILL.md) | Material, lighting and animation checks with matched views |
+| Diagnose input, saves or restarts | [game-playloop-validation](skills/game-playloop-validation/SKILL.md) | Reproduction steps and input reachability |
+| Build a HUD or menu | [game-ui-design](skills/game-ui-design/SKILL.md) | Layout, focus order and device-specific interactions |
+| Choose an engine, tool or asset | [game-resource-selection](skills/game-resource-selection/SKILL.md) | Options compared by platform, cost and rights |
+| Fix a build or export | [game-build-delivery](skills/game-build-delivery/SKILL.md) | Version, cache, launch and handoff checks |
+| Investigate stutter or regressions | [game-testing-performance](skills/game-testing-performance/SKILL.md) | Test cases, frame timing distributions and comparisons |
 
-## Start here
+## Examples for existing games
 
-| Situation | Entry |
-| --- | --- |
-| Starting from scratch | [Define the smallest playable hypothesis](docs/navigation/README.en.md#starting-from-scratch) |
-| Taking over a project | [Inspect real files and establish a baseline](docs/navigation/README.en.md#taking-over-a-project) |
-| Solving a known problem | [Eight-category navigation](docs/navigation/README.en.md#eight-categories) |
-| Learning or distilling further | [Distillation tutorial and open template](docs/distillation/README.en.md) |
+**One press triggers twice after restart**
 
-## Available now
+> Use game-playloop-validation to trace subscriptions and cleanup across restart. Find the first duplicate and propose a minimal fix that preserves saves and settings.
 
-| Skill | Scope | Not its job |
-| --- | --- | --- |
-| [game-engineering](skills/game-engineering/SKILL.md) | Bounded project setup, ownership and dependency changes | No automatic rewrite or engine migration |
-| [game-ui-design](skills/game-ui-design/SKILL.md) | Screen information, transitions, layout and focus design | Not a screenshot-only usability claim |
-| [game-build-delivery](skills/game-build-delivery/SKILL.md) | Build/export diagnosis and traceable local delivery | No automatic signing, release or deployment; builds are not playtests |
-| [game-resource-selection](skills/game-resource-selection/SKILL.md) | Contextual engine/tool/resource selection with current cost, platform and license checks | Automatic installs/purchases or treating free as redistribution permission |
-| [game-prototype-planning](skills/game-prototype-planning/SKILL.md) | Ideas, rules and minimal prototype plans with observable signals and counterevidence | Whole-game generation or substituting plans for playtests |
-| [game-visual-iteration](skills/game-visual-iteration/SKILL.md) | Reference analysis, lighting/material diagnosis, asset integration and controlled visual iteration | Replacing art direction or the toolchain |
-| [game-playloop-validation](skills/game-playloop-validation/SKILL.md) | Input, rules, state, lifecycle, restart, persistence, HUD and feedback | Inventing existing rules or authorizing deployment |
+**A model looks darker in the game**
 
-The planning, visual and playloop Skills support an existing game or an explicitly authorized new prototype. For a new project, define a minimal task and reversible assumptions instead of requiring a nonexistent legacy codebase.
+> Use game-visual-iteration to compare import settings, materials, lighting and final output. Lock the camera, change one variable at a time and explain how to restore the original settings.
 
-**All eight bilingual category guides are complete, but this does not mean eight implemented Skills.** The seven above are currently installable. Additional focused Skills, a full tools/free-resources directory, a game showcase and fully bilingual references remain future work. The [navigation](docs/navigation/README.en.md) labels availability. No game made with this bundle has yet been uploaded or verified here.
+**The tenth round runs slowly**
 
-The playloop skill includes [PlayReach task reachability](skills/game-playloop-validation/references/input-reachability.en.md): a bilingual worksheet and optional local checker of declared task graphs under explicit input constraints, not actual device/user accessibility verification.
+> Use game-testing-performance to compare the same route in rounds one and ten. Show frame intervals, valid samples, missed budgets and missing metrics. Suggest the next measurement.
 
-## Minimal use
+## Capture and analyze frame times
 
-1. State goals, target devices, inputs, allowed changes and required evidence. Reuse the [project contract](docs/examples/project-contract.md).
-2. Read the chosen `SKILL.md`, relevant references and [compatibility limits](docs/COMPATIBILITY.md).
-3. Copy the **entire selected Skill folder** from `skills/` into the location documented by your host. Do not install research notes or assume one path fits every Codex deployment.
-4. Verify actual host discovery. A valid folder alone does not prove loading. Hosts without Skills support can read the instructions as task context.
-5. Work on one verifiable goal and report actual steps, results and unknowns. Planning does not authorize modification, installation or publishing.
+Follow the relevant guide to connect a sampler to a test scene. Start capture explicitly and keep recordings locally. Offline analysis does not require a running engine.
 
-Example tasks:
-- New prototype: “Use game-playloop-validation to propose minimal input, ending and restart assumptions within the approved scope; identify decisions requiring my input and verify one complete loop.”
-- Takeover: “Use game-visual-iteration to inspect why one prop differs from the scene. Preserve style and layout; propose a minimal controlled comparison.”
-- Debugging: “Events fire twice after restart. Trace lifecycle and state ownership instead of replacing the framework.”
+| Guide | Data and requirements |
+|---|---|
+| [Unity](skills/game-testing-performance/collectors/unity/README.en.md) | Update intervals in a Windows development Player |
+| [Web / WebGL](skills/game-testing-performance/collectors/web/README.md) | Frame intervals, CPU submission and GPU sections when the timer extension is available |
+| [Godot 4](skills/game-testing-performance/collectors/godot/README.md) | Frame intervals and available monitors. Verify on the target runtime. |
+| [Unreal Engine 5](skills/game-testing-performance/collectors/unreal/README.md) | Development build with CSV Profiler. Verify engine version and columns on the target runtime. |
 
-## Continuous distillation and shared learning
-
-Our maintenance cadence is **daily research distillation and weekly integration updates**. Sources include open projects, tutorials, official documentation, discussions and retrospectives. We restate conditions, steps, tradeoffs and verification methods in our own words; popularity is not evidence.
-
-Daily research goes to research branches; weekly integration goes to reviewable branches. **Weekly updates do not promise automatic main-branch merges or releases.** Quality takes priority over counts; shortages, blockers and unverified claims remain visible. The cadence is a maintenance commitment, not proof that a scheduled run succeeded: consult actual records and commits.
-
-You are welcome to reuse, modify and share the original MIT templates to continue your own distillation, and contribute methods or counterexamples. The [tutorial and template](docs/distillation/README.en.md) explain how to turn sources into reusable guidance. Third-party code, articles, models and assets retain their own licenses.
-
-## Checks and evidence
-
-Run from the repository root with Python 3.9+; no third-party Python packages required:
+From the plugin root, run the synthetic example with Python 3.9+ or substitute two matched recordings.
 
 ```sh
-python3 scripts/validate_package.py
-python3 -m unittest discover -s tests -v
+cd skills/game-testing-performance
+python scripts/analyze.py examples/a.json --compare examples/b.json --budget-ms 16.7
 ```
 
-These checks cover packaging and validator behavior, not host discovery, engine execution, device input or visual quality. See [historical validation](docs/VALIDATION.md), [navigation checks](docs/validation/navigation-foundation-2026-11-14.md), [prototype-planning checks](docs/validation/prototype-planning-2026-11-14.md) and [resource-selection checks](docs/validation/resource-selection-2026-11-14.md). The homepage, navigation and introductory tutorial are paired in Chinese and English. The new planning and resource-selection Skills include a complete English workflow inside its folder. Visual iteration and playloop validation now also provide complete English core workflows inside their folders. Some detailed and historical references remain in their original language; complete file-by-file bilingual parity is not claimed.
-
-[Navigation](docs/navigation/README.en.md) · [Tutorial](docs/distillation/README.en.md) · [Compatibility](docs/COMPATIBILITY.md) · [Provenance](docs/PROVENANCE.md) · [Source audit](docs/audits/2026-11-13/README.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
-
-Reading this bundle does not authorize spending, uploads, game modifications, merges or deployments. A source-path count is not a count of runtime-tested Skills.
-
-[Fourth-pass scope and changes](docs/audits/2026-11-14-fourth/README.md) · [Validation](docs/validation/fourth-pass-2026-11-14.md)
-
-## Research index
-
-Daily research, weekly integration and game-art studies live under `docs/research/`. The list below groups the records that exist now, and each entry links to the original file.
-
-### Daily research
-
-- [2026-11-14 · Daily research](docs/research/daily/2026-11-14.md)
-- [2026-11-14 · Additional GitHub research](docs/research/daily/2026-11-14-github-continuation.md)
-- [2026-11-15 · Daily research](docs/research/daily/2026-11-15.md)
-- [2026-11-16 · Daily research](docs/research/daily/2026-11-16.md)
-- [2026-11-17 · Daily research](docs/research/daily/2026-11-17.md)
-- [2026-11-18 · Daily research](docs/research/daily/2026-11-18.md)
-- [2026-11-18 · Eight game-development Skills, one by one](docs/research/daily/2026-11-18-eight-skills-distillation.md)
-- [2026-11-18 · Source collection for the eight game-development Skills](docs/research/daily/2026-11-18-eight-skills-sources.md)
-- [2026-11-19 · Daily research](docs/research/daily/2026-11-19.md)
-- [2026-11-20 · Daily research distillation](docs/research/daily/2026-11-20.md)
-- [2026-11-21 · Daily research distillation](docs/research/daily/2026-11-21.md)
-- [2026-11-22 · Daily research distillation](docs/research/daily/2026-11-22.md)
-- [2026-11-23 · Daily research distillation](docs/research/daily/2026-11-23.md)
-- [2026-11-24 · Daily research distillation](docs/research/daily/2026-11-24.md)
-- [2026-11-25 · Daily research distillation](docs/research/daily/2026-11-25.md)
-- [2026-11-26 · Daily research distillation](docs/research/daily/2026-11-26.md)
-- [2026-11-27 · Daily research distillation](docs/research/daily/2026-11-27.md)
-- [2026-11-28 · Daily research distillation](docs/research/daily/2026-11-28.md)
-- [2026-11-29 · Daily research distillation](docs/research/daily/2026-11-29.md)
-
-### Weekly integration
-
-- [2026-W46 · Weekly integration](docs/research/weekly/2026-W46.md)
-- [2026-W47 · Weekly integration](docs/research/weekly/2026-W47.md)
-
-### Game-art research
-
-- [Real-time 3D, materials and asset delivery](docs/research/game-art-3d-2026-11-29.md) (2026-11-29)
-- [Environments, terrain and baking](docs/research/game-art-environments-2026-11-29.md) (2026-11-29)
-- [Character animation and VFX](docs/research/game-art-motion-vfx-2026-11-29.md) (2026-11-29)
-- [Synthesis of related art Skills](docs/research/game-art-skills-synthesis-2026-11-29.md) (2026-11-29)
-
-For future releases, see [guarded GitHub publication](docs/releases/README.en.md). Research branches do not publish; version-bound runtime evidence is required.
+The example reduces P95 from 32 ms to 21 ms. Both runs still exceed 16.7 ms twice. Add `--json` for structured output. See the [metric and data contract](skills/game-testing-performance/references/data.md).

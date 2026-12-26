@@ -2,6 +2,8 @@
 
 [中文入口](../SKILL.md). Improve what players can perceive, not resemblance to a reference alone. Apply to an existing 2D/3D game or an explicitly authorized new prototype; do not generate a whole game or read every reference by default.
 
+Use [Visual faults and asset comparisons](visual-faults.en.md) for picking errors, alpha fringes, disappearing characters, environment seams or disputed footage. Trace pixels here. Measure frame timing and version differences with `game-testing-performance`.
+
 ## Establish the question and baseline
 
 Distinguish planning, diagnosis and implementation. A plan or diagnosis alone does not authorize writing copies, modifying files or running the engine. For an existing project inspect the actual entry point, version, scene, assets and effective rendering configuration. Separate observations, provider claims and hypotheses. Preserve agreed layout, style, controls, budget and scope; conflicting baselines or required missing inputs are blockers. An authorized new prototype may use explicit, reversible sample assumptions rather than requiring a nonexistent old project. Never present assumptions as prior decisions.

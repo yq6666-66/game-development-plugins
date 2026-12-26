@@ -7,6 +7,8 @@ description: Design or implement a bounded game project structure, module bounda
 
 [English workflow](references/workflow.en.md)。输入是项目目标、平台、已选技术、实际文件/约束和允许的改动；输出是可解释的模块边界、最小实现或方案、启动方式与运行证据。可以单独复制此目录使用。
 
+场景切换乱序、首帧阻塞或重放漂移时读[场景提交与重放分歧](references/transition-traces.md)。这里只查写入者与时序。玩家任务结果交给玩法验证，采样与跨版本比较交给 `game-testing-performance`。
+
 ## 建立真实起点
 
 新项目：先确认一条目标路径，例如进入场景、触发动作、展示结果、退出。选支撑这条路径的最小结构，未决定的引擎或规则不从教程强行继承；只做方案时不创建工程。

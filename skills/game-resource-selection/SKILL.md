@@ -7,6 +7,8 @@ description: Research and compare game engines, frameworks, development tools an
 
 中文优先；英文请求使用目录内等价完整 [English workflow](references/workflow.en.md)。本技能不内置“永远免费”名单，不要求安装其他 Skill。
 
+涉及图标、跨工具贴图或替代格式时，读[候选资源试用与交付](references/sample-transfer.md)。已选资源显示异常走画面排错，包内缺件走构建检查。
+
 ## 1. 以项目缺口定义选择
 
 确认要解决的问题、目标平台、现有技术/版本、输入输出、硬件、团队能力、期限、预算和使用方式。资产尤其区分游戏内打包、源码公开、原文件转交与独立再销售；引擎区分开发机支持与目标平台导出。

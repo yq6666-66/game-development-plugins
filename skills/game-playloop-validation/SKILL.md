@@ -7,6 +7,8 @@ description: Diagnose and validate a scoped input-to-state-to-feedback loop in a
 
 [English workflow](references/workflow.en.md)：目录内完整英文主流程；历史专项参考仍保留各自语言与证据范围。
 
+失焦后误动、门关闭后 AI 走旧路线、关键声音缺失或自动测试假通过时读[中断、导航与声音复验](references/runtime-transitions.md)。动作可达性用下文 PlayReach，跨场景性能回归用 `game-testing-performance`。
+
 先确认规则与状态正确，再改善反馈。继承实际工程与控制方式；不因类型示例引入射击、多人或另一套框架。
 
 ## 1. 分清问题与证据

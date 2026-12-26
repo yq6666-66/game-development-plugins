@@ -1,121 +1,60 @@
-# 游戏开发插件 · Game Development Plugins
+# 游戏开发插件
 
-**中文优先 · [English](README.en.md)**
+[English](README.en.md) · [安装与卸载](PLUGIN-README.md)
 
-一个持续蒸馏游戏开发经验的 **AI Agent Skills 技能包**，帮助游戏开发学习者、独立开发者和团队把问题转成可执行、可检查的小步任务。既适用于从零开发，也适用于接手与优化已有项目。
+在 Codex 或 Claude Code 里，用自然语言规划玩法、修改工程、排查游戏问题和验证改动。可以从一个创意开始，也可以直接带着现有工程、截图或性能记录提问。
 
-它不是 Unity / Unreal 的运行时插件，不是游戏引擎，也不保证自动生成完整游戏。方法不绑定任何引擎、框架、语言或游戏类型，Three.js 只是可能的实现选择之一。具体 API、依赖与性能需要在实际项目版本和设备上验证。
+## 快速开始
 
-## 双宿主插件候选版
+1. 将插件包解压到独立的 `game-development-plugins` 目录，或使用包含完整 `skills/` 的源码目录。
+2. 在它的上一级目录按[宿主安装说明](PLUGIN-README.md)启用插件。只用一项技能时，将对应的完整技能目录复制到宿主支持的技能目录，避免重复安装。
+3. 在游戏项目里打开新会话，说明目标、允许修改的范围和验收方式。先试一句：
 
-保留原有单项 Skill 复制方式，同时提供共享同一 `skills/` 的 Codex 与 Claude Code 插件清单。当前为 **0.2.0（有限验证范围）**，不是已通过双宿主验收或已在官方目录上架的正式版本。
+> 用 game-prototype-planning 设计一个单键跳跃原型。每局 30 秒，落水后可以立即重开。给我操作规则、失败条件和三条试玩用例，先不改文件。
 
-参见[中文安装与使用](PLUGIN-README.md)、[实施方案](docs/plans/dual-host-plugin/README.md)及[本轮验证记录](docs/validation/dual-host-plugin-2026-11-15.md)。本插件不附带 MCP、hooks、后台任务或自动修改游戏工程的脚本。
+## 按任务选择技能
 
+| 我想做什么 | 使用哪项技能 | 可以得到什么 |
+|---|---|---|
+| 把创意做成可试玩的小样 | [game-prototype-planning](skills/game-prototype-planning/SKILL.md) | 核心循环、原型范围、试玩判据 |
+| 搭建工程或接手旧代码 | [game-engineering](skills/game-engineering/SKILL.md) | 模块职责、状态流向、改动与回退步骤 |
+| 调整画面和资产 | [game-visual-iteration](skills/game-visual-iteration/SKILL.md) | 材质、光照、动画排查和同机位对照 |
+| 排查输入、存档或重开错误 | [game-playloop-validation](skills/game-playloop-validation/SKILL.md) | 输入到反馈的复现步骤、操作可达性检查 |
+| 设计 HUD、菜单和交互 | [game-ui-design](skills/game-ui-design/SKILL.md) | 界面布局、焦点顺序、不同输入方式的操作路径 |
+| 选择引擎、工具和素材 | [game-resource-selection](skills/game-resource-selection/SKILL.md) | 结合平台、预算和授权条件的选型对照 |
+| 解决构建或导出问题 | [game-build-delivery](skills/game-build-delivery/SKILL.md) | 版本与缓存检查、启动验证、交付清单 |
+| 定位掉帧或检查回归 | [game-testing-performance](skills/game-testing-performance/SKILL.md) | 测试用例、帧耗时分布、优化前后对比 |
 
-## 从这里开始
+## 在现有项目中使用
 
-| 你的情况 | 下一步 |
-| --- | --- |
-| 从零开发 | [明确目标、最小玩法与验证样本](docs/navigation/README.md#从零开发) |
-| 接手已有项目 | [读取真实工程、确认基线与保护项](docs/navigation/README.md#接手已有项目) |
-| 已有具体问题 | [按八类能力与问题选择](docs/navigation/README.md#八类导航) |
-| 想学习、改写或继续蒸馏 | [蒸馏方法与开放模板](docs/distillation/README.md) |
+**重开后一次按键触发两次**
 
-## 当前可用的 Skills
+> 用 game-playloop-validation 追踪重开前后的事件订阅和释放。先找出首次重复的位置，再给出最小修复方案。保留存档和设置。
 
-| Skill | 适用任务 | 边界 |
-| --- | --- | --- |
-| [game-engineering](skills/game-engineering/SKILL.md) | 工程搭建、所有权与依赖边界的小步实现 | 不默认重构或更换引擎 |
-| [game-ui-design](skills/game-ui-design/SKILL.md) | 一屏信息层级、状态转换、布局与焦点设计 | 不以静帧代替操作验证 |
-| [game-build-delivery](skills/game-build-delivery/SKILL.md) | 构建、导出、缓存排错与可追溯本地交付 | 不自动签名、发布或部署，不以构建代替玩法验证 |
-| [game-resource-selection](skills/game-resource-selection/SKILL.md) | 按项目选择引擎、工具与资源，核查当前费用、平台和许可 | 不自动安装或付费，不把免费当作再分发授权 |
-| [game-prototype-planning](skills/game-prototype-planning/SKILL.md) | 创意、规则与最小原型计划，定义观察信号和反证 | 不生成完整游戏，不以方案代替试玩 |
-| [game-visual-iteration](skills/game-visual-iteration/SKILL.md) | 视觉参考拆解、材质与光照排错、资产接入、画面小步对比 | 不替代美术方向，不默认更换工具链 |
-| [game-playloop-validation](skills/game-playloop-validation/SKILL.md) | 输入、规则、状态、生命周期、重开、存档、HUD 与反馈验证 | 不发明既有玩法，不代替发布授权 |
+**同一模型在游戏里偏暗**
 
-原型、画面与玩法三项 Skill 均支持已有工程或明确授权的新原型；尚未建立工程时，先写最小任务与可撤销假设，不把“缺少旧工程”当作拒绝从零开发的理由。
+> 用 game-visual-iteration 对照导入设置、材质、光照和最终输出。固定相机，每次只改一个条件，说明如何恢复原设置。
 
-**八类中英文导航已补齐，但不等于八项已实现技能。** 目前有上述七项可复制使用。更多独立 Skills、完整工具与免费资源目录、作品展示及完整双语参考库属于后续工作；[导航页](docs/navigation/README.md)逐项标明状态。尚未上传或验证使用本插件完成的游戏。
+**重开十次后越来越卡**
 
-玩法验证 Skill 的 [PlayReach 操作可达性参考](skills/game-playloop-validation/references/input-reachability.md) 可针对明确的输入限制检查声明任务图，含双语工作表与可选离线检查器，不代表实际设备或用户的无障碍验收。
+> 用 game-testing-performance 对比第一轮和第十轮的同一路线。分别报告帧间隔、有效样本、超预算次数和缺测项，列出下一步最值得复测的地方。
 
-## 最小使用流程
+## 采集与分析性能
 
-1. 明确项目目标、目标设备、输入方式、允许改动与预期证据。可使用[项目约定模板](docs/examples/project-contract.md)。
-2. 阅读选定 `SKILL.md`、所需参考文件与[兼容性边界](docs/COMPATIBILITY.md)。
-3. 只复制 `skills/` 下**完整的单个 Skill 目录**到 Agent 宿主当前文档规定的位置。不要只复制入口，也不必安装全部技能。
-4. 验证宿主实际识别技能。目录存在不等于加载成功；不支持 Skills 的宿主可将说明作为任务上下文读取。不要假定所有 Codex 环境使用同一个路径。
-5. 每轮选择一个可验证目标，记录实际步骤、结果与未验证范围。仅咨询或制定方案不等于授权修改、安装或发布。
+选择对应的采集器，按说明接入测试场景并主动开始采集。记录保存在本地。分析已有文件时无需启动引擎。
 
-示例：
-- 从零：“用 game-playloop-validation 为获准的新原型提出最小输入、结束与重开假设，标明哪些需要我决定，再验证一条完整循环。”
-- 接手：“用 game-visual-iteration 读取现有工程，查清一个道具为何与场景不协调。保留原风格和布局，先给最小对比方案。”
-- 排错：“重开后事件触发两次。追踪状态与监听的生命周期，不另造一套游戏框架。”
+| 接入指南 | 可采集的数据与条件 |
+|---|---|
+| [Unity](skills/game-testing-performance/collectors/unity/README.md) | Windows 开发版 Player 的 Update 间隔 |
+| [Web / WebGL](skills/game-testing-performance/collectors/web/README.md) | 浏览器帧间隔、CPU 提交时间，支持计时扩展时可测 GPU 区段 |
+| [Godot 4](skills/game-testing-performance/collectors/godot/README.md) | 场景帧间隔和可用监视器，需在目标引擎验证 |
+| [虚幻引擎 5](skills/game-testing-performance/collectors/unreal/README.md) | 支持 CSV Profiler 的开发构建，需核对版本和列名并在目标引擎验证 |
 
-## 持续蒸馏与共同学习
-
-本项目采用**每日研究蒸馏、每周整合更新**的维护节奏。研究来自开源项目、教程、官方文档、开发讨论与复盘，用自己的话提炼适用条件、步骤、取舍和验证方法，不以热度代替证据。
-
-每日记录进入研究分支，每周成果进入可审阅的整合分支。**每周更新不等于每周自动合并主分支或发布版本**；不足、阻塞和未验证项如实保留，质量优先于数量。维护约定不是某次定时任务已成功执行的证明，以实际记录和提交为准。
-
-欢迎使用、修改和分享本仓库的原创 MIT 模板，继续蒸馏适合自己的经验，并反馈方法与反例。[入门教程与模板](docs/distillation/README.md)说明怎样从资料形成可复用技能，而不是照搬第三方项目。第三方代码、文章、模型与素材仍遵守原许可。
-
-## 检查与证据
-
-Python 3.9+，仓库根目录执行，无第三方 Python 依赖：
+在插件根目录使用 Python 3.9+ 运行合成示例，或用两次同条件采集的文件替换示例路径。
 
 ```sh
-python3 scripts/validate_package.py
-python3 -m unittest discover -s tests -v
+cd skills/game-testing-performance
+python scripts/analyze.py examples/a.json --compare examples/b.json --budget-ms 16.7
 ```
 
-这些检查只覆盖包结构与校验行为，不证明宿主加载、引擎运行、真机控制或画面表现。查看[历史验证](docs/VALIDATION.md)、[导航文档检查](docs/validation/navigation-foundation-2026-11-14.md)、[原型规划检查](docs/validation/prototype-planning-2026-11-14.md)及[资源选择检查](docs/validation/resource-selection-2026-11-14.md)。中文与英文首页、导航和蒸馏入门已配套；新原型规划及资源选择 Skill 提供目录内完整英文流程；视觉和玩法两项也已补齐目录内完整英文主流程；部分专项和历史参考仍仅保留原语言，尚非完整逐文件双语。
-
-## 文档与许可
-
-[八类导航](docs/navigation/README.md) · [蒸馏教程](docs/distillation/README.md) · [兼容性](docs/COMPATIBILITY.md) · [来源](docs/PROVENANCE.md) · [历史审阅](docs/audits/2026-11-13/README.md) · [变更记录](CHANGELOG.md) · [MIT](LICENSE)
-
-读取或安装本包不授予付费、上传、修改游戏、合并或部署权限。来源记录中的路径数量不是运行通过的技能数量。
-
-[第四轮来源与增量](docs/audits/2026-11-14-fourth/README.md) · [验证记录](docs/validation/fourth-pass-2026-11-14.md)
-
-## 研究索引
-
-每日研究、每周整合和美术专项都放在 `docs/research/` 下。下面按类别列出目前已有的记录，每条链到原文件。
-
-### 日报
-
-- [2026-11-14 · 每日研究](docs/research/daily/2026-11-14.md)
-- [2026-11-14 · GitHub 追加蒸馏](docs/research/daily/2026-11-14-github-continuation.md)
-- [2026-11-15 · 每日研究](docs/research/daily/2026-11-15.md)
-- [2026-11-16 · 每日研究](docs/research/daily/2026-11-16.md)
-- [2026-11-17 · 每日研究](docs/research/daily/2026-11-17.md)
-- [2026-11-18 · 每日研究](docs/research/daily/2026-11-18.md)
-- [2026-11-18 · 八项游戏开发 Skill 逐项蒸馏](docs/research/daily/2026-11-18-eight-skills-distillation.md)
-- [2026-11-18 · 八项游戏开发 Skill 来源收藏](docs/research/daily/2026-11-18-eight-skills-sources.md)
-- [2026-11-19 · 每日研究](docs/research/daily/2026-11-19.md)
-- [2026-11-20 · 每日研究蒸馏](docs/research/daily/2026-11-20.md)
-- [2026-11-21 · 每日研究蒸馏](docs/research/daily/2026-11-21.md)
-- [2026-11-22 · 每日研究蒸馏](docs/research/daily/2026-11-22.md)
-- [2026-11-23 · 每日研究蒸馏](docs/research/daily/2026-11-23.md)
-- [2026-11-24 · 每日研究蒸馏](docs/research/daily/2026-11-24.md)
-- [2026-11-25 · 每日研究蒸馏](docs/research/daily/2026-11-25.md)
-- [2026-11-26 · 每日研究蒸馏](docs/research/daily/2026-11-26.md)
-- [2026-11-27 · 每日研究蒸馏](docs/research/daily/2026-11-27.md)
-- [2026-11-28 · 每日研究蒸馏](docs/research/daily/2026-11-28.md)
-- [2026-11-29 · 每日研究蒸馏](docs/research/daily/2026-11-29.md)
-
-### 周报
-
-- [2026-W46 · 每周整合](docs/research/weekly/2026-W46.md)
-- [2026-W47 · 每周整合](docs/research/weekly/2026-W47.md)
-
-### 美术研究
-
-- [实时 3D、材质与资产交付](docs/research/game-art-3d-2026-11-29.md)（2026-11-29）
-- [场景、地形与烘焙](docs/research/game-art-environments-2026-11-29.md)（2026-11-29）
-- [角色动画与 VFX](docs/research/game-art-motion-vfx-2026-11-29.md)（2026-11-29）
-- [同方向合并蒸馏](docs/research/game-art-skills-synthesis-2026-11-29.md)（2026-11-29）
-
-后续发行维护参见[受控 GitHub 自动发布](docs/releases/README.md)；研究分支不触发发行，需版本与运行验收证据绑定。
+示例中，95% 的帧间隔上限从 32 ms 降到 21 ms，两组仍各有 2 帧超出 16.7 ms。追加 `--json` 可导出结构化结果。详见[指标和数据格式](skills/game-testing-performance/references/data.md)。

@@ -7,6 +7,8 @@ description: Turn a game idea or an uncertain mechanic into a scoped, testable p
 
 默认中文；需要英文时使用本目录内的 [English workflow](references/workflow.en.md)，它包含等价完整流程。无需安装其他 Skill。输出是**可检验的原型计划和决策依据**，不是已经可玩的游戏。
 
+随机布局、计时或提示影响选择时，读[原型对照与停止条件](references/trial-controls.md)。既有玩法偏离已定规则时先复现缺陷，跨版本性能比较交给 `game-testing-performance`。
+
 ## 1. 先界定决定，而不是扩建功能清单
 
 明确本次是创意探索、方案编写还是已获准实施中的规划阶段。制定计划不自动授权写游戏、启动引擎或发布。继承用户指定的平台、类型、引擎、规模与截止；未指定不默认选择浏览器或 Three.js。

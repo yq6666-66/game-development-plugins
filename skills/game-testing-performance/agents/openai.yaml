@@ -1,0 +1,6 @@
+interface:
+  display_name: 游戏测试与性能优化
+  short_description: 设计可复现的回归测试，采集游戏帧时间并对比同条件运行结果
+  default_prompt: 使用 $game-testing-performance，复现重开后掉帧的问题，先确认采集条件，再比较两次运行的帧时间和缺测项。
+policy:
+  allow_implicit_invocation: true

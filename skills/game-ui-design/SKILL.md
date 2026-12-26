@@ -7,6 +7,8 @@ description: Design and implement a bounded game screen, HUD or menu interaction
 
 [English workflow](references/workflow.en.md)。输入是玩家任务、已有游戏状态、设备/输入、语言、布局约束和授权范围；输出是一屏或一条界面流程的设计契约、授权内实现以及真实操作证据。无需其他 Skill。
 
+提示打断操作、触控边缘失效或状态图改版时读[提示、焦点与操作时限](references/interaction-continuity.md)。界面改动在这里设计，现有游戏内的操作结果另走玩法验证。
+
 ## 先定义玩家需要做什么
 
 新项目：选择一条玩家决策及其最少信息，不凭习惯加入血条、背包或商店。已有项目：读状态来源和交互逻辑，区分信息缺失、显示错误与业务状态错误，不用新 HUD 掩盖玩法缺陷。保留视觉方向；纯方案任务只交付方案。

@@ -7,6 +7,8 @@ description: Prepare, reproduce and diagnose game builds and local delivery pack
 
 中文优先；完整 [English workflow](references/workflow.en.md)。不绑定引擎、CI 服务或目标平台。输入是工程/构建约定、目标和允许操作；输出是可追溯产物、运行说明、日志与分层验证结果。
 
+构建成功却多出旧文件、更新后旧页面失效或贴图缺失时读[交付清单与跨版本加载](references/artifact-continuity.md)。应用内加载提交归工程排查，性能对照由 `game-testing-performance` 承接。
+
 ## 1. 建立构建身份
 
 新项目选择一个获准目标和最小构建入口，不默认联网服务或注册账号。接手项目先读实际构建脚本、锁文件、项目版本、CI、导出配置及历史成功记录，复现原路径后再改。

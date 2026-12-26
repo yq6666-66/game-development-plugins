@@ -2,6 +2,8 @@
 
 [中文入口](../SKILL.md). Establish correct rules and state before polishing feedback. Preserve the real project and controls; examples do not introduce shooting, multiplayer or a replacement framework.
 
+Use [Interruptions, navigation and audio checks](runtime-transitions.en.md) for stale input, routes through closed doors, missing audio cues or misleading test results. For input reachability use PlayReach. For performance regressions across scenes use `game-testing-performance`.
+
 ## Define the problem and evidence
 
 Distinguish a plan, diagnosis and implementation. Planning or diagnosis alone does not authorize writing a copy or running an engine. Inspect an existing game's entry point, locked versions, input bindings, state owners and scene references. Separate player reports, observations, code inferences and unknowns. Look for missing rules in project records rather than inventing victory, resources or balance to finish a test. For an authorized new prototype, propose explicitly reversible input, state, ending and reset assumptions; consequential unresolved choices still need a decision. This is a scoped workflow, not whole-game generation.

@@ -2,6 +2,8 @@
 
 This complete English workflow is equivalent to the Chinese entry. It contains no permanent “free” list and requires no other Skill. Use the local bilingual [evidence card](evidence-card.md).
 
+For icons, texture interchange or alternate formats use [Trial assets and delivery rights](sample-transfer.en.md). Diagnose display defects in the visual workflow and missing shipped files in build delivery.
+
 ## 1. Define the project gap
 
 Identify the problem, target platforms, existing stack/versions, inputs/outputs, hardware, team skills, deadline, budget and intended use. For assets, distinguish in-game packaging, public source repositories, handing over raw files and standalone resale. For engines, separate editor host support from export targets.

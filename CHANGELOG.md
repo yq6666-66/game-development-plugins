@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 candidate (unreleased)
+
+Eight portable Skills. Added regression and performance analysis, four opt-in collectors, bilingual task guides, targeted checks for the previous seven Skills and exclusion of arbitrary recording JSON from archives. The sections below describe earlier snapshots.
+
 ## Unreleased · PlayReach input task reachability
 
 - Add bilingual finite task-graph diagnostics to the existing game-playloop-validation Skill, with optional standard-library checker and original paired fixture.

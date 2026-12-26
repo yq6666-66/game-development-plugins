@@ -8,19 +8,21 @@ Evidence gaps, regressions, stalls or resource growth; first state the claim to 
 
 ## Inputs and output
 
-- Inputs: Version, environment, reproduction path, intended metrics and counterexamples; mark unknown budgets.
-- Output: Test matrix, results/failure evidence, measurement scope and unverified items.
+
+Inputs: Version, environment, reproduction path, intended metrics and counterexamples; mark unknown budgets.
+
+Output: Test matrix, results/failure evidence, measurement scope and unverified items.
 
 ## Starting routes
 
-- **New project:** Define observable assertions and one failure case for the smallest loop before building a test platform.
-- **Existing project:** Reproduce and baseline first; select relevant paths/interruptions and do not transfer old passes to a new version.
+
+**New project:** Define observable assertions and one failure case for the smallest loop before building a test platform.
+
+**Existing project:** Reproduce and baseline first; select relevant paths/interruptions and do not transfer old passes to a new version.
 
 ## Available entry
 
-[game-playloop-validation](../../../skills/game-playloop-validation/SKILL.md). Read the actual entry and only its needed local references.
-
-No full testing framework, cross-device automation or profiler is provided; route visual cases to the visual Skill.
+[game-testing-performance](../../../skills/game-testing-performance/SKILL.md) handles frame analysis and repeatable regression cases. Route rule or input errors to [game-playloop-validation](../../../skills/game-playloop-validation/SKILL.md).
 
 ## Smallest check
 

@@ -19,7 +19,7 @@ class DistributionTests(unittest.TestCase):
         spec.loader.exec_module(mod)
         return mod
 
-    def test_manifests_and_seven_skills(self):
+    def test_manifests_and_eight_skills(self):
         self.assertEqual(self.module().validate(ROOT), [])
 
     def test_reproducible_and_self_contained_archive(self):
@@ -30,7 +30,8 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(a.read_bytes(), b.read_bytes())
             with zipfile.ZipFile(a) as archive:
                 names = archive.namelist()
-                self.assertEqual(sum(n.endswith('/SKILL.md') for n in names), 7)
+                self.assertEqual(sum(n.endswith('/SKILL.md') for n in names), 8)
+                self.assertEqual(len(names), len(set(names)))
                 self.assertIn('plugin.json', names)
                 self.assertIn('.claude-plugin/plugin.json', names)
                 self.assertNotIn('.git/config', names)
@@ -43,6 +44,22 @@ class DistributionTests(unittest.TestCase):
                 str(skill/'references/reachability-example.json')], capture_output=True, check=True)
             self.assertEqual([r['status'] for r in json.loads(checked.stdout)['reports']],
                              ['BLOCKED','REACHABLE'])
+
+            perf = skill.parent/'game-testing-performance'
+            report = subprocess.run([sys.executable, str(perf/'scripts/analyze.py'),
+                str(perf/'examples/a.json'), '--compare', str(perf/'examples/b.json'), '--json'],
+                capture_output=True, check=True)
+            self.assertIn('frame_interval', json.loads(report.stdout)['comparison']['delta_b_minus_a_ms'])
+            (perf/'collectors/web/capture.js').unlink()
+            self.assertTrue(any('capture.js' in e for e in mod.validate(skill.parents[1])))
+
+    def test_user_recordings_stay_local(self):
+        mod = self.module()
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'skills/game-testing-performance/user.json'
+            path.parent.mkdir(parents=True)
+            path.write_text('{}')
+            self.assertNotIn(path, mod.payload(Path(td)))
 
     def test_rejects_symlinks(self):
         mod = self.module()

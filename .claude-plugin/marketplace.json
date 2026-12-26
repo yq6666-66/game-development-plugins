@@ -3,6 +3,7 @@
   "owner": {
     "name": "yq6666-66"
   },
+  "metadata": { "description": "Eight skills for game design, engineering, testing and delivery" },
   "plugins": [
     {
       "name": "game-development-plugins",

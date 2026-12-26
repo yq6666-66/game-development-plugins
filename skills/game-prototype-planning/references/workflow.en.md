@@ -2,6 +2,8 @@
 
 This is the complete English workflow. Output is a **testable plan and decision basis**, not an already playable game. No other Skill is required. The shared [planning sheet](planning-sheet.md) and [sources](sources.md) are bilingual.
 
+Use [Prototype controls and stopping rules](trial-controls.en.md) when layout, timing or cues may bias decisions. Reproduce violations of established rules as gameplay defects. Route performance comparisons across builds to `game-testing-performance`.
+
 ## 1. Bound the decision
 
 Identify whether the request is exploration, planning, or planning inside authorized implementation. Planning does not itself authorize game edits, engine execution or publication. Preserve specified platform, genre, engine, scale and deadline; do not default to the browser or Three.js.

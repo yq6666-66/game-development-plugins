@@ -2,6 +2,8 @@
 
 [中文](../SKILL.md) · [Checks and sources](build-checks.md) · [Artifact card](artifact-card.md)
 
+Use [Artifact inventory and version continuity](artifact-continuity.en.md) for stale output, update failures in existing tabs or missing textures. Trace scene commits in engineering and route performance comparisons to `game-testing-performance`.
+
 Use for an authorized build/export/handoff task, not gameplay implementation or automatic release. Inputs are the real project, target and permission scope; outputs are traceable artifacts, launch instructions, logs and separate evidence levels.
 
 1. **Identify the effective build.** New projects start with one approved target and minimal entry. Existing projects retain the current build route before changes. Inspect scripts, locks, engine/tool versions, CI and presets. Record source/dirty state, effective versions, relevant backend, architecture, mode, entry and destination. A declared setting is not proof it was used; do not upgrade to hide an unknown.

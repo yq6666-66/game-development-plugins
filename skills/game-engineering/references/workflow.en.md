@@ -2,6 +2,8 @@
 
 [中文入口](../SKILL.md). Input: goals, platform, chosen stack, actual files and change scope. Output: ownership/interfaces, a bounded implementation or design, reproducible entry and scoped evidence. No other Skill is required.
 
+Use [Scene commits and replay divergence](transition-traces.en.md) for scene races, first-frame readiness or replay drift. Trace writers and timing here. Verify player outcomes in the play loop and compare performance with `game-testing-performance`.
+
 For a new project, identify one meaningful input-to-result-to-exit slice. Choose the smallest structure supporting it; do not inherit an example's engine or invent settled rules. A design-only request does not authorize project creation. For an existing project, inspect the entry, locked versions, build steps, writers and current behavior. Reproduce or state the blocker before changing a recoverable slice. A large file alone is not a reason to replace the framework.
 
 For each affected state, name its creator, permitted writers, readers, reset and release owner. Separate rule and presentation responsibilities where useful without requiring pure functions, ECS or a singleton. Define a seam's request/result or event, error behavior and lifetime. Calls suit direct responses; notifications need ordering and subscription cleanup. Supply required dependencies at an observable composition point; small prototypes need not acquire a DI framework.

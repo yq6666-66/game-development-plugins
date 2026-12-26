@@ -1,12 +1,10 @@
 # 游戏开发插件：安装与使用
 
-[English](PLUGIN-README.en.md)。0.2.0（本次按有限验证范围发布）；共享七项 Skills，同时提供 Codex portable manifest 与 Claude Code manifest。不是 Unity 编辑器扩展。未经两端实际调用验证，不宣称全面兼容。
-
-> 本次 0.2.0 已验证的是包结构、仓库测试和可重复构建；未完成 Codex 与 Claude Code 的完整真实调用、远端升级等验收。下文 0.1.0 为历史证据。
+[English](PLUGIN-README.en.md) · 0.3.0 候选包，包含八项可独立使用的技能。请使用本目录或对应 ZIP，旧版 0.2.0 仅有七项。
 
 ## 安装前
 
-需要支持插件的 Codex 或 Claude Code。模型服务、账号和组织策略由宿主负责，可能另有费用。本包无 MCP、hooks、后台进程、遥测或密钥。不覆盖手动安装的同名技能；先记录已有安装位置和版本，在隔离项目验证，确认无重复后再选择保留哪一种安装方式。不要自动删除用户原有文件。
+需要支持插件的 Codex 或 Claude Code。模型服务、账号和组织策略由宿主负责，可能另有费用。本包无 MCP、hooks、后台服务、远程遥测或密钥。不覆盖手动安装的同名技能；先记录已有安装位置和版本，在隔离项目验证，确认无重复后再选择保留哪一种安装方式。不要自动删除用户原有文件。
 
 从候选 ZIP 解压到独立目录（下文 `./game-development-plugins`），或使用已审核的仓库版本。目录须包含根 `plugin.json`、`.claude-plugin/` 和完整 `skills/`；不要只复制 manifest。
 
@@ -33,7 +31,7 @@ claude plugin install game-development-plugins@game-development-plugins
 claude plugin list
 ```
 
-开启新会话，调用 `/game-development-plugins:game-prototype-planning`。按当前宿主可用命令查看组件清单，确认七项且无重复。默认 `skills/` 自动扫描，manifest 不重复声明它。
+开启新会话，调用 `/game-development-plugins:game-prototype-planning`。按当前宿主可用命令查看组件清单，确认八项且无重复。默认 `skills/` 自动扫描，manifest 不重复声明它。
 
 ## 按需使用
 
@@ -46,6 +44,9 @@ claude plugin list
 | 输入、存档与重开 | [game-playloop-validation](skills/game-playloop-validation/SKILL.md) |
 | 一屏信息与交互 | [game-ui-design](skills/game-ui-design/SKILL.md) |
 | 构建及本地交付 | [game-build-delivery](skills/game-build-delivery/SKILL.md) |
+| 回归与帧耗时分析 | [game-testing-performance](skills/game-testing-performance/SKILL.md) |
+
+解压后在根目录用 Python 3.9+ 试运行 `python skills/game-testing-performance/scripts/analyze.py skills/game-testing-performance/examples/a.json`。按[各平台指南](skills/game-testing-performance/SKILL.md)启动限时采集。记录保存在插件目录外。回退前先停采，只移除本次接入的组件。
 
 从零样例：“只规划一个已获准的新游戏原型，列出输入、结束、重开及验证办法，不写代码。”
 
@@ -60,13 +61,3 @@ claude plugin list
 卸载本插件：`codex plugin remove game-development-plugins@game-development-plugins` 或 `claude plugin uninstall game-development-plugins@game-development-plugins`。不手动清空宿主整个缓存或配置。市场移除是独立动作，仅在不再使用它时通过宿主命令处理。回滚时安装保留的旧包并再次验证；不要覆盖用户工程。
 
 名称重复先查旧手动 Skills；参考缺失重新核对完整包；命令不可用核实版本；权限被组织阻止应联系管理员，不绕过。包结构通过、安装发现通过、模型实际调用通过是不同状态。
-
-## 许可与维护
-
-原创内容 [MIT](LICENSE)，第三方资料许可独立。每日研究、每周整合；只有通过约定验收的更新才进入发布步骤。源码分支、候选 ZIP、自建市场和官方目录上架并非同一状态。官方上架可能需账号、审核和条款，不保证自动获批。
-
-Claude Code 的自建 marketplace 自动更新默认关闭；发布新包不代表用户已自动更新，需核对宿主设置与已安装版本。
-
-## 0.1.0 发布范围
-
-用户在知晓真实任务调用跳过及其他未验证项后，明确批准按现状发布。Linux 双宿主安装、发现、卸载与本地合成升级通过；Windows 仅 Codex 隔离安装启用通过。两端真实模型任务、远程更新传播、降级回滚及完整 Windows 验收未通过或未运行。本次 GitHub 发布不是官方商店上架，不构成全面兼容承诺。
