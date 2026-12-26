@@ -1,11 +1,11 @@
 # Game Development Plugins: installation and use
 
-[中文](PLUGIN-README.md) · 0.3.0 candidate · Eight standalone Skills for Codex and Claude Code. Use this directory or the matching ZIP. Version 0.2.0 has seven Skills.
+[中文](PLUGIN-README.md) · 0.3.0 · Eight standalone Skills for Codex and Claude Code. Use this directory or the matching ZIP. Version 0.2.0 has seven Skills.
 
 ## Before installation
 Use a host version with plugin support. Accounts, policies and model fees belong to the host. No MCP, hooks, background services, remote telemetry or secrets are included. Inventory existing manually installed skills before installing; do not overwrite or delete them. Test in an isolated project first.
 
-Extract the candidate ZIP into its own directory, called `./game-development-plugins` below. Keep both manifests and the entire skills tree. Never copy just a manifest.
+Extract the plugin ZIP into its own directory, called `./game-development-plugins` below. Keep both manifests and the entire skills tree. Never copy just a manifest.
 
 ## Codex
 Check `codex --version` and `codex plugin --help`, then run from the directory above the extracted package:

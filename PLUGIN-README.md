@@ -1,12 +1,12 @@
 # 游戏开发插件：安装与使用
 
-[English](PLUGIN-README.en.md) · 0.3.0 候选包，包含八项可独立使用的技能。请使用本目录或对应 ZIP，旧版 0.2.0 仅有七项。
+[English](PLUGIN-README.en.md) · 0.3.0 安装包，包含八项可独立使用的技能。请使用本目录或对应 ZIP，旧版 0.2.0 仅有七项。
 
 ## 安装前
 
 需要支持插件的 Codex 或 Claude Code。模型服务、账号和组织策略由宿主负责，可能另有费用。本包无 MCP、hooks、后台服务、远程遥测或密钥。不覆盖手动安装的同名技能；先记录已有安装位置和版本，在隔离项目验证，确认无重复后再选择保留哪一种安装方式。不要自动删除用户原有文件。
 
-从候选 ZIP 解压到独立目录（下文 `./game-development-plugins`），或使用已审核的仓库版本。目录须包含根 `plugin.json`、`.claude-plugin/` 和完整 `skills/`；不要只复制 manifest。
+从发布页下载插件 ZIP 并 解压到独立目录（下文 `./game-development-plugins`），或使用已审核的仓库版本。目录须包含根 `plugin.json`、`.claude-plugin/` 和完整 `skills/`；不要只复制 manifest。
 
 ## Codex
 
