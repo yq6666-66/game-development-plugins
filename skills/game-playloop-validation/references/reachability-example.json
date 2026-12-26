@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "scenario": {
+    "id": "fictional-door-paired-fixture",
+    "build_ref": "fictional-door-v1",
+    "scene": "room",
+    "mode": "synthetic-comparison",
+    "start_state_id": "start",
+    "targets": [
+      {
+        "id": "door-before",
+        "success_state_ids": [
+          "before"
+        ],
+        "required": true,
+        "graph_complete": true,
+        "coverage_basis": "example"
+      },
+      {
+        "id": "door-after",
+        "success_state_ids": [
+          "after"
+        ],
+        "required": true,
+        "graph_complete": true,
+        "coverage_basis": "example"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "example",
+      "build_ref": "fictional-door-v1",
+      "evidence_type": "declaration",
+      "source_ref": "reachability-example.json"
+    }
+  ],
+  "controls": [
+    {
+      "id": "A",
+      "device_id": "keyboard"
+    },
+    {
+      "id": "B",
+      "device_id": "keyboard"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "single-control",
+      "allowed_device_ids": [
+        "keyboard"
+      ],
+      "max_simultaneous_controls": 1,
+      "max_hold_ms": 0,
+      "min_repeat_interval_ms": 300,
+      "allow_precise_pointer": false
+    }
+  ],
+  "states": [
+    {
+      "id": "start",
+      "context": "room",
+      "focus": "world",
+      "time_phase": "untimed",
+      "held_control_ids": [],
+      "abstract_facts": {
+        "door": "closed"
+      },
+      "complete": true,
+      "evidence_ref": "example"
+    },
+    {
+      "id": "before",
+      "context": "room",
+      "focus": "world",
+      "time_phase": "untimed",
+      "held_control_ids": [],
+      "abstract_facts": {
+        "door": "open"
+      },
+      "complete": true,
+      "evidence_ref": "example"
+    },
+    {
+      "id": "selected",
+      "context": "room",
+      "focus": "world",
+      "time_phase": "untimed",
+      "held_control_ids": [],
+      "abstract_facts": {
+        "door": "closed"
+      },
+      "complete": true,
+      "evidence_ref": "example"
+    },
+    {
+      "id": "after",
+      "context": "room",
+      "focus": "world",
+      "time_phase": "untimed",
+      "held_control_ids": [],
+      "abstract_facts": {
+        "door": "open"
+      },
+      "complete": true,
+      "evidence_ref": "example"
+    }
+  ],
+  "actions": [
+    {
+      "id": "combo",
+      "evidence_ref": "example"
+    },
+    {
+      "id": "choose",
+      "evidence_ref": "example"
+    },
+    {
+      "id": "confirm",
+      "evidence_ref": "example"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "combo",
+      "from": "start",
+      "to": "before",
+      "action_id": "combo",
+      "alternatives": [
+        {
+          "id": "combo-binding",
+          "controls_during": [
+            "A",
+            "B"
+          ],
+          "hold_ms": 0,
+          "repeat_windows_ms": [],
+          "precise_pointer_required": false,
+          "guard": true,
+          "deterministic": true,
+          "equivalent_target_ids": {
+            "door-before": true,
+            "door-after": false
+          },
+          "evidence_ref": "example"
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "from": "start",
+      "to": "selected",
+      "action_id": "choose",
+      "alternatives": [
+        {
+          "id": "choose-binding",
+          "controls_during": [
+            "A"
+          ],
+          "hold_ms": 0,
+          "repeat_windows_ms": [],
+          "precise_pointer_required": false,
+          "guard": true,
+          "deterministic": true,
+          "equivalent_target_ids": {
+            "door-before": false,
+            "door-after": true
+          },
+          "evidence_ref": "example"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "from": "selected",
+      "to": "after",
+      "action_id": "confirm",
+      "alternatives": [
+        {
+          "id": "confirm-binding",
+          "controls_during": [
+            "B"
+          ],
+          "hold_ms": 0,
+          "repeat_windows_ms": [],
+          "precise_pointer_required": false,
+          "guard": true,
+          "deterministic": true,
+          "equivalent_target_ids": {
+            "door-before": false,
+            "door-after": true
+          },
+          "evidence_ref": "example"
+        }
+      ]
+    }
+  ]
+}

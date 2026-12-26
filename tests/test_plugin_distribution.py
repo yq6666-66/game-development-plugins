@@ -4,6 +4,9 @@ import tempfile
 import unittest
 import zipfile
 import shutil
+import json
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,9 +34,15 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn('plugin.json', names)
                 self.assertIn('.claude-plugin/plugin.json', names)
                 self.assertNotIn('.git/config', names)
+                self.assertIn('skills/game-playloop-validation/scripts/check_reachability.py', names)
                 self.assertNotIn('docs/research/daily/2026-11-15.md', names)
                 archive.extractall(Path(td)/'unpacked')
             self.assertEqual(mod.validate(Path(td)/'unpacked'), [])
+            skill = Path(td)/'unpacked'/'skills/game-playloop-validation'
+            checked = subprocess.run([sys.executable, str(skill/'scripts/check_reachability.py'),
+                str(skill/'references/reachability-example.json')], capture_output=True, check=True)
+            self.assertEqual([r['status'] for r in json.loads(checked.stdout)['reports']],
+                             ['BLOCKED','REACHABLE'])
 
     def test_rejects_symlinks(self):
         mod = self.module()

@@ -28,3 +28,7 @@
 固定提交链接用于可追溯，不表示已复跑。gamedev 80个入口分两组阅读：36个全文含示例，44个流程说明全文、代码未逐行审计；Studio 78入口流程均审阅，长模板与示例深度有别。Blender两仓28/94个入口的流程系统审阅，非全部脚本审计。Scenario 172入口全部取回并分级筛查，相关引擎/资产流程重点阅读，不称172个全部逐字审核。其余仓库按已列游戏入口及精选references阅读，混合仓库并非全量源码审计。
 
 本轮没有安装上游工具、运行其脚本、启动引擎或调用收费生成服务；作者的“已验证”不转成本项目PASS。新细则分别见本技能入口链接的阶段门参考。Saltline仍缺可读原件，《黄铜之心》仍仅以用户提供分析作为方法来源。
+
+## PlayReach · 2026-12-26
+
+[Xbox XAG 107](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-107-input), updated 2026-12-07, read 2026-12-26: alternative inputs, combos, holds, repeat and remapping. Original finite-graph worksheet/checker, not a reproduction of the guideline and not a certification. See [中文](input-reachability.md) and [English](input-reachability.en.md).

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · PlayReach input task reachability
+
+- Add bilingual finite task-graph diagnostics to the existing game-playloop-validation Skill, with optional standard-library checker and original paired fixture.
+- Explicitly allowlist only that skill script in the distribution; preserve seven Skills and version. No engine, device, host invocation, merge or release claims.
+
 ## Unreleased · README research index
 
 - Replace the day-by-day research sections in README.md and README.en.md with one index of the existing daily notes, weekly reports, and four game-art studies.

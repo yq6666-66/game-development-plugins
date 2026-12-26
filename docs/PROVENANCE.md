@@ -89,3 +89,7 @@ Godot contributors, fixed documentation commit 2a604b9307fca7b926431313f1b397184
 ## 2026-W47
 
 Integrates documented versions of Godot import/runtime/background-loading material (Godot contributors) and Xbox XAG 102 (Microsoft). Fixed commits where available, original reading dates and evidence boundaries are in the [weekly integration report](research/weekly/2026-W47.md) and each portable reference. No upstream code, image or asset is redistributed; this package does not relicense external materials.
+
+## PlayReach · 2026-12-26
+
+Read Microsoft Xbox [XAG 107 Input](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-107-input)正文，页面更新 2026-12-07；XAG 112 navigation 为关联线索。Old Microsoft Learn pages archived. Original synthesis of alternate inputs/holds/combos and project-controlled evidence; no upstream code, examples, images or assets reused. Declared graph logic and package tests do not establish platform certification or device/user accessibility. See [scope and test record](validation/playreach-accessibility-2026-12-26.md).

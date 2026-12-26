@@ -38,6 +38,8 @@
 
 **八类中英文导航已补齐，但不等于八项已实现技能。** 目前有上述七项可复制使用。更多独立 Skills、完整工具与免费资源目录、作品展示及完整双语参考库属于后续工作；[导航页](docs/navigation/README.md)逐项标明状态。尚未上传或验证使用本插件完成的游戏。
 
+玩法验证 Skill 的 [PlayReach 操作可达性参考](skills/game-playloop-validation/references/input-reachability.md) 可针对明确的输入限制检查声明任务图，含双语工作表与可选离线检查器，不代表实际设备或用户的无障碍验收。
+
 ## 最小使用流程
 
 1. 明确项目目标、目标设备、输入方式、允许改动与预期证据。可使用[项目约定模板](docs/examples/project-contract.md)。

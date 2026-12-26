@@ -34,6 +34,8 @@ UI may own presentation state such as focus, but should not duplicate game rules
 - Existing cloud-save disconnects, concurrency or false success: [cloud-save evidence](cloud-save-evidence.en.md); do not introduce a service.
 - Method provenance and rejected assumptions: [sources](sources.md). Historical detailed references remain partly Chinese. Code examples are not tested implementations. Do not add systems merely to satisfy a checklist.
 
+- Required task blocked under a chosen one-control, one-hand or other input constraint: [PlayReach task reachability](input-reachability.en.md), a declared finite-graph workflow, not proof of device/user accessibility.
+
 ## Assess presentation after correctness
 
 Organize information by the player's decision as persistent, contextual or on-demand; essential state must not depend on color alone. Check real bindings, supported inputs, text widths, safe areas and readability against dynamic backgrounds. Menu and gameplay must not accidentally execute the same action twice.

@@ -38,6 +38,8 @@ The planning, visual and playloop Skills support an existing game or an explicit
 
 **All eight bilingual category guides are complete, but this does not mean eight implemented Skills.** The seven above are currently installable. Additional focused Skills, a full tools/free-resources directory, a game showcase and fully bilingual references remain future work. The [navigation](docs/navigation/README.en.md) labels availability. No game made with this bundle has yet been uploaded or verified here.
 
+The playloop skill includes [PlayReach task reachability](skills/game-playloop-validation/references/input-reachability.en.md): a bilingual worksheet and optional local checker of declared task graphs under explicit input constraints, not actual device/user accessibility verification.
+
 ## Minimal use
 
 1. State goals, target devices, inputs, allowed changes and required evidence. Reuse the [project contract](docs/examples/project-contract.md).
