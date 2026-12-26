@@ -9,7 +9,7 @@ import re
 import zipfile
 
 SKILLS = {'game-engineering', 'game-ui-design', 'game-build-delivery', 'game-resource-selection', 'game-prototype-planning', 'game-visual-iteration', 'game-playloop-validation'}
-FILES = ['plugin.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json', 'LICENSE', 'PLUGIN-README.md', 'PLUGIN-README.en.md', 'scripts/validate_package.py']
+FILES = ['plugin.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json', 'LICENSE', 'PLUGIN-README.md', 'PLUGIN-README.en.md', 'scripts/validate_package.py', 'skills/game-playloop-validation/scripts/check_reachability.py']
 
 def payload(root):
     return sorted([root/p for p in FILES] + [p for p in (root/'skills').rglob('*') if p.is_file() and p.suffix in {'.md', '.yaml', '.json'}])
